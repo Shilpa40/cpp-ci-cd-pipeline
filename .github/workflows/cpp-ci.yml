@@ -25,6 +25,9 @@ jobs:
 
       - name: Build Project
         run: cmake --build build
+      
+      - name: Run application
+        run: ./build/embedded_app
 
       - name: Run Tests
         run: ctest --test-dir build --output-on-failure
