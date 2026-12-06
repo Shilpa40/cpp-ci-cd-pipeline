@@ -1,3 +1,4 @@
+
 name: C++ CI pipeline
 
 on:
@@ -11,18 +12,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-    - name: Install build tools
-      run: 
-        sudo apt-get update
-        sudo apt-get install -y cmake g++
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++
 
-    - name: Configure Project
-      run: cmake -S . -B build
+      - name: Configure Project
+        run: cmake -S . -B build
 
-    - name: Build Project
-      run: cmake --build build
-      
-    - name: Run Tests
-      run: ctest --test-dir build --output-on-failure
+      - name: Build Project
+        run: cmake --build build
+
+      - name: Run Tests
+        run: ctest --test-dir build --output-on-failure
